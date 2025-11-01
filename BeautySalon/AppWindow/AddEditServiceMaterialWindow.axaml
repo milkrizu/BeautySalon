@@ -1,0 +1,46 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="BeautySalon.AddEditServiceMaterialWindow"
+        Width="400" Height="250"
+        Title="Связь услуги и материала"
+        WindowStartupLocation="CenterOwner"
+        Background="White">
+	<StackPanel Margin="20" Spacing="10">
+		<ComboBox x:Name="ServiceBox"
+                  PlaceholderText="Выберите услугу"
+                  Background="White"
+                  BorderBrush="#D1D5DB"
+                  CornerRadius="6">
+			<ComboBox.ItemTemplate>
+				<DataTemplate>
+					<TextBlock Text="{Binding ServiceName}" />
+				</DataTemplate>
+			</ComboBox.ItemTemplate>
+		</ComboBox>
+		<ComboBox x:Name="MaterialBox"
+                  PlaceholderText="Выберите материал"
+                  Background="White"
+                  BorderBrush="#D1D5DB"
+                  CornerRadius="6">
+			<ComboBox.ItemTemplate>
+				<DataTemplate>
+					<TextBlock Text="{Binding MaterialName}" />
+				</DataTemplate>
+			</ComboBox.ItemTemplate>
+		</ComboBox>
+		<TextBox x:Name="QuantityBox"
+                 Watermark="Количество на услугу"
+                 Background="White"
+                 BorderBrush="#D1D5DB"
+                 CornerRadius="6"/>
+		<Button Content="Сохранить"
+                Background="#3B82F6"
+                Foreground="White"
+                CornerRadius="6"
+                Height="36"
+                Click="OnSaveClick"/>
+	</StackPanel>
+</Window>

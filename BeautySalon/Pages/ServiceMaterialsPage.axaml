@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="BeautySalon.ServiceMaterialsPage"
+	         Background="White">
+	<Grid RowDefinitions="Auto,*" Margin="10">
+		<StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
+			<Button x:Name="AddButton"
+                    Content="Добавить"
+                    Background="#3B82F6"
+                    Foreground="White"
+                    CornerRadius="6"
+                    Click="OnAddClick"/>
+			<Button x:Name="EditButton"
+                    Content="Редактировать"
+                    Background="#2563EB"
+                    Foreground="White"
+                    CornerRadius="6"
+                    Click="OnEditClick"/>
+			<Button x:Name="DeleteButton"
+                    Content="Удалить"
+                    Background="#EF4444"
+                    Foreground="White"
+                    CornerRadius="6"
+                    Click="OnDeleteClick"/>
+		</StackPanel>
+		<DataGrid x:Name="LinksGrid"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  Background="White"
+                  BorderBrush="#E5E7EB"
+                  GridLinesVisibility="All">
+			<DataGrid.Columns>
+				<DataGridTextColumn Header="Услуга" Binding="{Binding ServiceName}" Width="2*"/>
+				<DataGridTextColumn Header="Материал" Binding="{Binding MaterialName}" Width="2*"/>
+				<DataGridTextColumn Header="Количество на услугу" Binding="{Binding QuantityPerService}" Width="1*"/>
+			</DataGrid.Columns>
+		</DataGrid>
+	</Grid>
+</UserControl>

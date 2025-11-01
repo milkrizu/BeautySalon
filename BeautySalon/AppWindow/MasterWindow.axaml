@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:pages="clr-namespace:BeautySalon;assembly=BeautySalon"
+        x:Class="BeautySalon.MasterWindow"
+        Width="900" Height="550"
+        Title="Панель мастера"
+        Background="#FFFFFF"
+        WindowStartupLocation="CenterScreen">
+	<DockPanel>
+		<Border DockPanel.Dock="Top" Padding="10" Background="#F5F6FA" CornerRadius="8">
+			<StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+				<Button Content="Мои записи"
+                        Background="#3B82F6"
+                        Foreground="White"
+                        CornerRadius="6"
+                        Click="OnShowAppointmentsClick"/>
+				<Button Content="Моё расписание"
+                        Background="#2563EB"
+                        Foreground="White"
+                        CornerRadius="6"
+                        Click="OnShowScheduleClick"/>
+				<Button Content="Отзывы клиентов"
+                        Background="#FACC15"
+                        Foreground="Black"
+                        CornerRadius="6"
+                        Click="OnShowReviewsClick"/>
+				<Button Content="Выйти"
+                        Background="#EF4444"
+                        Foreground="White"
+                        CornerRadius="6"
+                        Click="OnLogoutClick"/>
+			</StackPanel>
+		</Border>
+		<ContentControl x:Name="MainContent" Margin="10"/>
+	</DockPanel>
+</Window>

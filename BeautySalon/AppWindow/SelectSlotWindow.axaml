@@ -1,0 +1,42 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="BeautySalon.SelectSlotWindow"
+        Width="400" Height="250"
+        Background="#FFFFFF"
+        Title="Выбор времени"
+        WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="20" Spacing="12">
+        <TextBlock Text="Выберите свободное время:"
+                   FontWeight="Bold"
+                   FontSize="16"
+                   Foreground="#1F2937"/>
+        <ComboBox x:Name="SlotBox"
+                  Width="350"
+                  Height="36"
+                  Background="White"
+                  BorderBrush="#D1D5DB"
+                  CornerRadius="6"
+                  PlaceholderText="Свободные слоты">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Display}" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,10,0,0">
+            <Button Content="Отмена"
+                    Width="100"
+                    Background="#E5E7EB"
+                    Foreground="#111827"
+                    Click="OnCancelClick"/>
+            <Button Content="Выбрать"
+                    Width="100"
+                    Background="#3B82F6"
+                    Foreground="White"
+                    Click="OnSelectClick"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

@@ -1,0 +1,52 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BeautySalon.MaterialsPage"
+             Background="White">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="10">
+        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
+            <Button x:Name="AddButton"
+                    Content="Добавить"
+                    Background="#3B82F6"
+                    Foreground="White"
+                    CornerRadius="6"
+                    Click="OnAddClick"/>
+            <Button x:Name="EditButton"
+                    Content="Редактировать"
+                    Background="#2563EB"
+                    Foreground="White"
+                    CornerRadius="6"
+                    Click="OnEditClick"/>
+            <Button x:Name="DeleteButton"
+                    Content="Удалить"
+                    Background="#EF4444"
+                    Foreground="White"
+                    CornerRadius="6"
+                    Click="OnDeleteClick"/>
+        </StackPanel>
+        <DataGrid x:Name="MaterialsGrid"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  Background="White"
+                  BorderBrush="#E5E7EB"
+                  GridLinesVisibility="All">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название материала" Binding="{Binding MaterialName}" Width="2*"/>
+                <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="1*"/>
+                <DataGridTextColumn Header="Ед. изм." Binding="{Binding Unit}" Width="1*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <Border Grid.Row="2" Margin="0,10,0,0" Padding="10"
+                Background="#F9FAFB" CornerRadius="8"
+                BorderBrush="#E5E7EB" BorderThickness="1">
+            <StackPanel Orientation="Horizontal" Spacing="20" HorizontalAlignment="Center">
+                <TextBlock x:Name="TotalCountText"
+                           FontSize="14" FontWeight="SemiBold" Foreground="#1E3A8A"/>
+                <TextBlock x:Name="LowStockText"
+                           FontSize="14" FontWeight="SemiBold" Foreground="#B91C1C"/>
+                <TextBlock x:Name="LastWriteOffText"
+                           FontSize="14" FontWeight="SemiBold" Foreground="#065F46"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

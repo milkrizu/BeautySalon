@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="BeautySalon.AddReviewWindow"
+        Width="400" Height="350"
+        Title="Оставить отзыв"
+        WindowStartupLocation="CenterOwner"
+        Background="White">
+    <Border Padding="20" CornerRadius="8" Background="#F5F6FA">
+        <StackPanel Spacing="10">
+            <TextBlock Text="Оцените услугу"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Foreground="#1F2937"
+                       HorizontalAlignment="Center"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="5" Margin="0,5,0,5">
+                <ToggleButton x:Name="Star1" Content="★" FontSize="28" Foreground="#D1D5DB" Click="OnStarClick"/>
+                <ToggleButton x:Name="Star2" Content="★" FontSize="28" Foreground="#D1D5DB" Click="OnStarClick"/>
+                <ToggleButton x:Name="Star3" Content="★" FontSize="28" Foreground="#D1D5DB" Click="OnStarClick"/>
+                <ToggleButton x:Name="Star4" Content="★" FontSize="28" Foreground="#D1D5DB" Click="OnStarClick"/>
+                <ToggleButton x:Name="Star5" Content="★" FontSize="28" Foreground="#D1D5DB" Click="OnStarClick"/>
+            </StackPanel>
+            <TextBox x:Name="CommentBox"
+                     Watermark="Комментарий (необязательно)"
+                     AcceptsReturn="True"
+                     Height="100"
+                     Background="White"
+                     BorderBrush="#D1D5DB"
+                     CornerRadius="6"/>
+            <Button Content="Отправить отзыв"
+                    Background="#3B82F6"
+                    Foreground="White"
+                    CornerRadius="6"
+                    Height="36"
+                    Click="OnSaveClick"/>
+        </StackPanel>
+    </Border>
+</Window>

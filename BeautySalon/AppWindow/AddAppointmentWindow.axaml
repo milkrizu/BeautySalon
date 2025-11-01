@@ -1,0 +1,61 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="BeautySalon.AddAppointmentWindow"
+        Width="400" Height="420"
+        Background="#FFFFFF"
+        Title="Запись на услугу"
+        WindowStartupLocation="CenterOwner">
+  <Border Background="#F5F6FA" CornerRadius="10" Padding="20" BoxShadow="0 0 12 #E5E7EB">
+    <StackPanel Spacing="12">
+      <TextBlock Text="Запись на услугу"
+                 FontSize="20"
+                 FontWeight="Bold"
+                 Foreground="#1F2937"
+                 HorizontalAlignment="Center"/>
+      <TextBlock Text="Выберите услугу:" FontWeight="SemiBold"/>
+      <ComboBox x:Name="ServiceBox"
+                Background="White"
+                BorderBrush="#D1D5DB"
+                CornerRadius="6">
+        <ComboBox.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding ServiceName}"/>
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+      <TextBlock Text="Выберите мастера:" FontWeight="SemiBold"/>
+      <ComboBox x:Name="EmployeeBox"
+                Background="White"
+                BorderBrush="#D1D5DB"
+                CornerRadius="6">
+        <ComboBox.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding FullName}"/>
+          </DataTemplate>
+        </ComboBox.ItemTemplate>
+      </ComboBox>
+      <TextBlock Text="Дата записи:" FontWeight="SemiBold"/>
+      <DatePicker x:Name="DatePicker"
+                  Background="White"
+                  BorderBrush="#D1D5DB"
+                  CornerRadius="6"/>
+      <TextBlock Text="Время (чч:мм):" FontWeight="SemiBold"/>
+      <TextBox x:Name="TimeBox"
+               Watermark="Например, 14:30"
+               Background="White"
+               BorderBrush="#D1D5DB"
+               CornerRadius="6"/>
+      <Button Content="Записаться"
+              Background="#3B82F6"
+              Foreground="White"
+              FontWeight="SemiBold"
+              CornerRadius="6"
+              Height="36"
+              Margin="0,10,0,0"
+              Click="OnSaveClick"/>
+    </StackPanel>
+  </Border>
+</Window>

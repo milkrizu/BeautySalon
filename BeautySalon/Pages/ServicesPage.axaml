@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BeautySalon.ServicesPage"
+             Background="White">
+	<Grid RowDefinitions="Auto,*" Margin="10">
+		<StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
+			<Button x:Name="AddButton"
+                    Content="Добавить"
+                    Background="#3B82F6"
+                    Foreground="White"
+                    CornerRadius="6"
+                    Click="OnAddClick"/>
+			<Button x:Name="EditButton"
+                    Content="Редактировать"
+                    Background="#2563EB"
+                    Foreground="White"
+                    CornerRadius="6"
+                    Click="OnEditClick"/>
+			<Button x:Name="DeleteButton"
+                    Content="Удалить"
+                    Background="#EF4444"
+                    Foreground="White"
+                    CornerRadius="6"
+                    Click="OnDeleteClick"/>
+		</StackPanel>
+		<DataGrid x:Name="ServicesGrid"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  Background="White"
+                  BorderBrush="#E5E7EB"
+                  GridLinesVisibility="All">
+			<DataGrid.Columns>
+				<DataGridTextColumn Header="Название услуги" Binding="{Binding ServiceName}" Width="2*"/>
+				<DataGridTextColumn Header="Категория" Binding="{Binding CategoryName}" Width="1.5*"/>
+				<DataGridTextColumn Header="Цена (₽)" Binding="{Binding Price}" Width="1*"/>
+				<DataGridTextColumn Header="Длительность (мин)" Binding="{Binding DurationMin}" Width="1*"/>
+			</DataGrid.Columns>
+		</DataGrid>
+	</Grid>
+</UserControl>

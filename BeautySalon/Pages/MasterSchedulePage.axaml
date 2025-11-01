@@ -1,0 +1,60 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="BeautySalon.MasterSchedulePage"
+	         Background="White">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="20">
+        <TextBlock Text="Моё расписание"
+                   FontSize="22"
+                   FontWeight="Bold"
+                   Foreground="#1F2937"
+                   Margin="0,0,0,15"
+                   HorizontalAlignment="Center"/>
+        <StackPanel Orientation="Horizontal"
+                    Spacing="10"
+                    Margin="0,0,0,15"
+                    Grid.Row="1"
+                    HorizontalAlignment="Center">
+            <DatePicker x:Name="DatePicker"
+                        Width="160"
+                        VerticalAlignment="Center"/>
+            <TextBox x:Name="TimeBox"
+                     Width="160"
+                     Watermark="Время (например, 14:00)"
+                     VerticalAlignment="Center"/>
+            <Button Content="Добавить слот"
+                    Background="#3B82F6"
+                    Foreground="White"
+                    CornerRadius="6"
+                    Padding="10,5"
+                    VerticalAlignment="Center"
+                    Click="OnAddSlotClick"/>
+        </StackPanel>
+        <DataGrid x:Name="ScheduleGrid"
+                  Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  Background="White"
+                  BorderBrush="#E5E7EB"
+                  GridLinesVisibility="All"
+                  RowHeight="35">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Дата" Binding="{Binding SlotDate}" Width="2*"/>
+                <DataGridTextColumn Header="Время" Binding="{Binding SlotTime}" Width="1.5*"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding StatusText}" Width="1.5*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <Button Grid.Row="3"
+                Content="Удалить выбранный слот"
+                Background="#EF4444"
+                Foreground="White"
+                CornerRadius="6"
+                Padding="10,5"
+                HorizontalAlignment="Center"
+                Width="220"
+                Margin="0,15,0,0"
+                Click="OnDeleteSlotClick"/>
+    </Grid>
+</UserControl>

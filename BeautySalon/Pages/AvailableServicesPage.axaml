@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="BeautySalon.AvailableServicesPage"
+	         Background="White">
+	<Grid RowDefinitions="Auto,*" Margin="10">
+		<TextBlock Text="Доступные услуги"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   Foreground="#1F2937"
+                   Margin="0,0,0,10"/>
+		<DataGrid x:Name="ServicesGrid"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  Background="White"
+                  BorderBrush="#E5E7EB"
+                  GridLinesVisibility="All">
+			<DataGrid.Columns>
+				<DataGridTextColumn Header="Услуга" Binding="{Binding ServiceName}" Width="2*"/>
+				<DataGridTextColumn Header="Категория" Binding="{Binding CategoryName}" Width="1.5*"/>
+				<DataGridTextColumn Header="Длительность (мин)" Binding="{Binding DurationMin}" Width="1*"/>
+				<DataGridTextColumn Header="Цена (₽)" Binding="{Binding Price}" Width="1*"/>
+			</DataGrid.Columns>
+		</DataGrid>
+		<Button Grid.Row="1"
+                Content="Записаться"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Background="#3B82F6"
+                Foreground="White"
+                CornerRadius="6"
+                Margin="0,10,0,0"
+                Width="150"
+                Height="36"
+                Click="OnBookClick"/>
+	</Grid>
+</UserControl>
